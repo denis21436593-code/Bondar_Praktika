@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ООО "Чайник" | Ремонт и продажа чайников Polaris</title>
+    <meta name="description" content="Ремонт чайников Polaris в Пупкино. Бесплатная диагностика, оригинальные запчасти, выезд мастера. Более 5000 отремонтированных чайников.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff8c00'/%3E%3Ctext x='50' y='70' font-size='70' text-anchor='middle' fill='white' font-family='Arial'%3EЧ%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background-image: url('https://caseguru.ru/upload/iblock/6ca/42om2hobyqbcah59mk4axwyday01pe3o/top_5_modeley_chaynikov_polaris_na_kukhnyu.jpg');
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 20px; flex-wrap: wrap; }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+        .nav { display: flex; gap: 32px; align-items: center; }
+        .nav a { text-decoration: none; color: #334155; font-weight: 500; transition: color 0.2s; cursor: pointer; }
+        .nav a:hover { color: #2563eb; }
+        .burger { display: none; flex-direction: column; cursor: pointer; gap: 5px; }
+        .burger span { width: 28px; height: 2px; background-color: #1e293b; transition: 0.2s; }
+        .btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover { background-color: #1d4ed8; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 1.5px solid #2563eb; color: #2563eb; }
+        .btn-outline:hover { background: #2563eb; color: white; }
+        .section { display: none; padding: 60px 0; background: rgba(255, 255, 255, 0.6); border-radius: 32px; margin: 20px 0; }
+        .section.active { display: block; }
+        .hero { text-align: center; padding: 40px 20px; }
+        .hero h1 { font-size: 3rem; font-weight: 700; margin-bottom: 20px; background: linear-gradient(135deg, #1e3a8a, #ff8c00); background-clip: text; -webkit-background-clip: text; color: transparent; }
+        .hero p { font-size: 1.2rem; color: #1e293b; font-weight: 500; max-width: 700px; margin: 0 auto 30px; }
+        .price-list { background: rgba(255, 255, 255, 0.6); border-radius: 28px; padding: 25px; margin: 30px 0; box-shadow: 0 8px 20px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.5); }
+        .price-list h3 { font-size: 1.8rem; margin-bottom: 20px; color: #0f172a; }
+        .price-table { width: 100%; border-collapse: collapse; }
+        .price-table td { padding: 12px 8px; border-bottom: 1px solid rgba(0,0,0,0.1); }
+        .price-table tr:last-child td { border-bottom: none; }
+        .price-table td:last-child { text-align: right; font-weight: 600; color: #ff8c00; }
+        .advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin: 30px 0; }
+        .advantage-card { background: rgba(255, 255, 255, 0.6); border-radius: 24px; padding: 24px; text-align: center; border: 1px solid rgba(255,255,255,0.5); transition: 0.2s; }
+        .advantage-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+        .advantage-icon { font-size: 2.5rem; margin-bottom: 12px; }
+        .collapse-header {
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            border-radius: 40px;
+            margin: 30px 0 15px 0;
+            display: inline-block;
+            width: auto;
+        }
+        .collapse-header:hover { background: rgba(255, 255, 255, 0.9); }
+        .collapse-header h2 { margin: 0; font-size: 1.8rem; display: flex; align-items: center; gap: 12px; }
+        .collapse-header .toggle-icon { font-size: 1.5rem; transition: transform 0.2s; }
+        .collapse-content { overflow: hidden; }
+        .collapse-content.closed { display: none; }
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .services-table th, .services-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            vertical-align: middle;
+        }
+        .services-table th { background: rgba(248, 250, 252, 0.8); font-weight: 600; }
+        .services-table tr:last-child td { border-bottom: none; }
+        .services-table img {
+            width: 50px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+        .section-title { font-size: 2.2rem; font-weight: 700; margin-bottom: 24px; text-align: center; color: #0f172a; }
+        .section-sub { text-align: center; color: #1e293b; font-weight: 500; margin-bottom: 40px; }
+        .contact-grid { display: flex; gap: 40px; flex-wrap: wrap; background: rgba(255, 255, 255, 0.6); border-radius: 32px; padding: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); }
+        .contact-info { flex: 1; }
+        .contact-info p { margin: 20px 0; display: flex; align-items: center; gap: 12px; }
+        .contact-form { flex: 1; }
+        .form-group { margin-bottom: 20px; }
+        input, textarea { width: 100%; padding: 14px 18px; border: 1px solid #cbd5e1; border-radius: 30px; font-family: inherit; font-size: 1rem; background: rgba(255, 255, 255, 0.9); }
+        textarea { border-radius: 24px; resize: vertical; }
+        .footer { background: #0f172a; color: #cbd5e1; padding: 40px 0; margin-top: 40px; border-radius: 32px 32px 0 0; }
+        .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+        .footer-links a { color: #94a3b8; text-decoration: none; margin-left: 20px; }
+        .footer-links a:hover { color: white; }
+        @media (max-width: 800px) {
+            .burger { display: flex; }
+            .nav { position: fixed; top: 70px; left: -100%; flex-direction: column; background: white; width: 80%; height: calc(100vh - 70px); padding: 40px 20px; box-shadow: 2px 0 20px rgba(0,0,0,0.1); transition: left 0.3s; gap: 28px; z-index: 99; }
+            .nav.active { left: 0; }
+            .hero h1 { font-size: 2rem; }
+            .section { padding: 40px 0; }
+            .services-table th:nth-child(1), .services-table td:nth-child(1) { width: 60px; }
+        }
+        @media (max-width: 600px) {
+            .btn { text-align: center; }
+            .price-table td { display: block; text-align: left !important; padding: 8px; }
+            .services-table img { width: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <a href="#" class="logo">ООО "ЧАЙНИК"</a>
+        <div class="burger" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </div>
+        <div class="nav" id="navMenu">
+            <a data-section="hero">Главная</a>
+            <a data-section="services">Услуги и цены</a>
+            <a data-section="about">О компании</a>
+            <a data-section="contacts">Контакты</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- ГЛАВНАЯ -->
+    <div id="hero" class="section active">
+        <div class="container">
+            <div class="hero">
+                <h1>Ремонт чайников Polaris в Пупкино</h1>
+                <p>Бесплатная диагностика, оригинальные запчасти, срочный выезд мастера. Более 5000 отремонтированных чайников.</p>
+                <a class="btn" data-section="contacts">Заказать звонок</a>
+            </div>
+            <div class="price-list">
+                <h3>💰 Популярные услуги</h3>
+                <table class="price-table">
+                    <tr><td>Замена нагревательного элемента (ТЭН)</td><td>от 700 ₽</td></tr>
+                    <tr><td>Замена кнопки включения</td><td>от 500 ₽</td></tr>
+                    <tr><td>Ремонт подсветки / замена лампы</td><td>от 400 ₽</td></tr>
+                    <tr><td>Замена сетевого шнура или вилки</td><td>от 450 ₽</td></tr>
+                    <tr><td>Чистка контактов / профилактика</td><td>от 300 ₽</td></tr>
+                    <tr><td>Выезд мастера на дом*</td><td>бесплатно</td></tr>
+                </table>
+                <p style="font-size: 12px; margin-top: 12px;">* при ремонте от 1000 ₽</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="advantage-card"><div class="advantage-icon">🔧</div><h3>Опытные мастера</h3><p>Более 5 лет практики</p></div>
+                <div class="advantage-card"><div class="advantage-icon">⚡</div><h3>Ремонт за 1 час</h3><p>Быстро и качественно</p></div>
+                <div class="advantage-card"><div class="advantage-icon">🔩</div><h3>Оригинальные запчасти</h3><p>Гарантия 6 месяцев</p></div>
+                <div class="advantage-card"><div class="advantage-icon">🏠</div><h3>Выезд на дом</h3><p>Бесплатно в пределах Города</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- УСЛУГИ И ЦЕНЫ (со сворачиваемыми блоками и картинками) -->
+    <div id="services" class="section">
+        <div class="container">
+            <!-- Блок Продажа с изображениями -->
+            <div class="collapse-header" data-collapse="sales">
+                <h2>📦 Продажа чайников Polaris <span class="toggle-icon">▼</span></h2>
+            </div>
+            <div class="collapse-content" id="collapse-sales">
+                <table class="services-table">
+                    <thead>
+                        <tr><th>Фото</th><th>Модель</th><th>Цена (руб.)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><img src="https://shop-polaris.ru/upload/iblock/d49/PWK%201725.jpg" alt="Polaris PWK 1725CGLD Wi-Fi"></td><td>Polaris PWK 1725CGLD Wi-Fi</td><td>3 500</td></tr>
+                        <tr><td><img src="https://e52e3ee2-628b-49a9-9e26-e5a61fd72b20.selcdn.net/upload/webp/384/1920_1080_1/xqyp75q228ptrizs9jwazqfs82h9jfrk.webp" alt="Polaris PWK 1841CGLD SilentPro"></td><td>Polaris PWK 1841CGLD SilentPro</td><td>5 200</td></tr>
+                        <tr><td><img src="https://shop-polaris.ru/upload/iblock/e2a/1.jpg" alt="Polaris PWK 1753CGL Brilliant"></td><td>Polaris PWK 1753CGL Brilliant</td><td>2 400</td></tr>
+                        <tr><td><img src="https://shop-polaris.ru/upload/_thumbs/064/CLASSIC_483x468_1dfd84aa5de7a7797073760a0def0bbe.jpg" alt="Polaris PWK 1733CGLD Classic"></td><td>Polaris PWK 1733CGLD Classic</td><td>2 900</td></tr>
+                        <tr><td><img src="https://shop-polaris.ru/upload/_thumbs/b73/CLASSIC_483x468_d9d68e3e93e1d03ae0f4ce2da75d355f.jpg" alt="Polaris PWK 1752CGLD Premium"></td><td>Polaris PWK 1752CGLD Premium</td><td>3 200</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Блок Ремонт (без картинок, оставляем как есть) -->
+            <div class="collapse-header" data-collapse="repair">
+                <h2>🔧 Ремонт и сервис <span class="toggle-icon">▼</span></h2>
+            </div>
+            <div class="collapse-content" id="collapse-repair">
+                <table class="services-table">
+                    <thead>
+                        <tr><th>Вид работ</th><th>Стоимость</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Замена ТЭНа</td><td>от 700 ₽</td></tr>
+                        <tr><td>Замена кнопки включения</td><td>от 500 ₽</td></tr>
+                        <tr><td>Замена шнура/вилки</td><td>от 450 ₽</td></tr>
+                        <tr><td>Чистка контактов</td><td>от 300 ₽</td></tr>
+                        <tr><td>Ремонт платы управления (электроника)</td><td>от 1000 ₽</td></tr>
+                        <tr><td>Выезд мастера (в пределах Города)</td><td>бесплатно*</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 20px; text-align: center;">* при ремонте от 1000 ₽</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- О КОМПАНИИ -->
+    <div id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">О компании</h2>
+            <div style="background: rgba(255, 255, 255, 0.6); border-radius: 28px; padding: 30px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);">
+                <p><strong>ООО "Чайник"</strong> — молодая динамичная компания, специализирующаяся на продаже и сервисном обслуживании электрических чайников, кофемашин и мелкой кухонной техники. Мы работаем с 2018 года и являемся официальным партнёром бренда Polaris.</p>
+                <p style="margin-top: 15px;">Наша миссия — дарить людям радость от чаепития и кофе. Каждый чайник перед продажей проверяется на качество сборки и безопасность.</p>
+                <p style="margin-top: 15px;">В 2022 году мы открыли собственный сервисный центр, где работают дипломированные мастера с опытом от 5 лет. Ремонт занимает не более 2 дней, гарантия на работу — 6 месяцев.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТАКТЫ -->
+    <div id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title">Свяжитесь с нами</h2>
+            <div class="section-sub">Оставьте заявку — мы перезвоним в течение часа</div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p>📍 г. Пупкино, ул. Тупкина, д. 8, офис 412</p>
+                    <p>📞 +7 (495) 123-45-67</p>
+                    <p>✉️ info@chainik.ru</p>
+                    <p>⏰ Пн–Пт: 9:00 – 20:00, Сб: 10:00 – 16:00</p>
+                </div>
+                <div class="contact-form">
+                    <form id="callbackForm">
+                        <div class="form-group"><input type="text" placeholder="Ваше имя" required></div>
+                        <div class="form-group"><input type="tel" placeholder="Телефон" required></div>
+                        <div class="form-group"><input type="email" placeholder="Email"></div>
+                        <div class="form-group"><textarea rows="3" placeholder="Сообщение"></textarea></div>
+                        <button type="submit" class="btn">Отправить заявку</button>
+                        <p style="font-size: 12px; margin-top: 12px; text-align: center;">Нажимая на кнопку, вы соглашаетесь с политикой обработки данных</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <p>© 2025 ООО "Чайник". Все права защищены.</p>
+        <div class="footer-links">
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">Карта сайта</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const burger = document.getElementById('burgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    burger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+        });
+    });
+
+    function showSection(sectionId) {
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) activeSection.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav a[data-section]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const sectionId = link.getAttribute('data-section');
+            showSection(sectionId);
+        });
+    });
+
+    const heroBtn = document.querySelector('.hero .btn');
+    if (heroBtn && heroBtn.getAttribute('data-section')) {
+        heroBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection('contacts');
+        });
+    }
+
+    document.querySelectorAll('.collapse-header').forEach(header => {
+        header.addEventListener('click', () => {
+            const targetId = header.getAttribute('data-collapse');
+            const content = document.getElementById(`collapse-${targetId}`);
+            if (content) {
+                content.classList.toggle('closed');
+                const icon = header.querySelector('.toggle-icon');
+                if (content.classList.contains('closed')) {
+                    icon.textContent = '▶';
+                } else {
+                    icon.textContent = '▼';
+                }
+            }
+        });
+    });
+
+    const form = document.getElementById('callbackForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
